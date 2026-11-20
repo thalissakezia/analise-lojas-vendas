@@ -1,58 +1,50 @@
-# 🛍️ Análise de Lojas - Projeto Data Science
+# Análise de Lojas - Alura Store
 
-Este projeto tem como objetivo analisar os dados de vendas de diferentes lojas, avaliando aspectos como:
+Análise de dados de vendas de quatro lojas para ajudar o Senhor João a decidir sobre o futuro do negócio. O projeto foi feito no desafio de Data Science da Alura.
 
-- 📈 Faturamento
-- ⭐ Avaliações dos clientes
-- 🚚 Frete médio
-- 🛒 Produtos mais vendidos
-- 📊 Visualizações com gráficos
+Abrir no Google Colab: https://colab.research.google.com/github/thalissakezia/analise-lojas-vendas/blob/main/AluraStoreBr.ipynb
 
-Com base nesses dados, será feita uma recomendação ao Senhor João sobre **qual loja é mais vantajosa para vender seus produtos**.
+## O que foi analisado
 
----
+- Faturamento total por loja
+- Vendas por categoria
+- Avaliação média dos clientes
+- Produtos mais e menos vendidos
+- Frete médio
+- Distribuição geográfica das vendas (mapa com Folium)
 
-## 📁 Dados Utilizados
+## Dados
 
-Os dados estão em formato CSV e contêm informações como:
+Os quatro arquivos CSV (um por loja) são carregados direto do repositório da Alura dentro do notebook, então não é preciso baixar nada. Cada venda tem produto, categoria, preço, frete, data, vendedor, local, avaliação, forma de pagamento, parcelas, latitude e longitude.
 
-- Nome da loja
-- Categoria do produto
-- Preço
-- Avaliação
-- Valor do frete
-- Quantidade vendida
+## Principais resultados
 
-> 🔐 Os dados reais estão disponíveis na pasta `/dados` deste repositório ou integrados ao notebook.
+| Loja | Faturamento (% do total) | Avaliação média | Frete médio |
+|------|--------------------------|-----------------|-------------|
+| Loja 1 | 26,2% | 79,5% | R$ 34,69 |
+| Loja 2 | 25,3% | 80,7% | R$ 33,62 |
+| Loja 3 | 24,9% | 81,0% | R$ 33,07 |
+| Loja 4 | 23,6% | 79,9% | R$ 31,28 |
 
----
+## Conclusão
 
-## 🧪 Tecnologias Usadas
+A Loja 4 tem o pior desempenho geral (menor faturamento e avaliação abaixo da média) e é a principal candidata a ser vendida ou repensada. A Loja 1 lidera em faturamento e a Loja 3 tem os clientes mais satisfeitos. O relatório completo está no final do notebook.
 
-- Python 🐍
-- Pandas (manipulação de dados)
-- Matplotlib & Seaborn (visualizações)
-- Google Colab / Jupyter Notebook
-- Git & GitHub (versão e portfólio)
+## Tecnologias
 
----
+- Python
+- Pandas
+- Matplotlib e Seaborn
+- Folium
+- Google Colab
 
-## 📊 Gráficos Criados
+## Como executar
 
-- Gráfico de barras: Faturamento por loja
-- Gráfico de pizza: Distribuição por categoria
-- Gráfico de dispersão: Avaliações x Preço
+Abra o link do Colab acima e rode todas as células. Para rodar localmente:
 
----
-
-## ✅ Conclusão e Recomendação
-
-> Após a análise, concluímos que a loja `XYZ` apresenta os melhores resultados em termos de faturamento, avaliações e custo-benefício. Portanto, recomendamos que o Senhor João concentre suas vendas nessa loja.
-
----
-
-## 🚀 Como Executar
-
-1. Clone o repositório:
 ```bash
 git clone https://github.com/thalissakezia/analise-lojas-vendas.git
+cd analise-lojas-vendas
+pip install pandas matplotlib seaborn folium jupyter
+jupyter notebook AluraStoreBr.ipynb
+```
