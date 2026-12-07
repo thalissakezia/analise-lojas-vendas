@@ -1,8 +1,12 @@
 # Análise de vendas de 4 lojas: qual vender?
 
+![Qual das quatro lojas vender? Painel de vendas](docs/capa.png)
+
+**[▶ Abrir o painel interativo](https://thalissakezia.github.io/analise-lojas-vendas/)** · [Notebook no Google Colab](https://colab.research.google.com/github/thalissakezia/analise-lojas-vendas/blob/main/AluraStoreBr.ipynb)
+
 Comparo faturamento, categorias, avaliação de clientes, frete e geografia de quatro lojas para recomendar ao dono qual delas vender. Desafio de Data Science da Alura (Oracle Next Education).
 
-**[Abrir o notebook no Google Colab](https://colab.research.google.com/github/thalissakezia/analise-lojas-vendas/blob/main/AluraStoreBr.ipynb)**: roda no navegador, sem instalar nada.
+O painel abre no navegador, sem instalar nada: escolha uma loja para ver indicadores, faturamento por trimestre, categorias, notas dos clientes, estados e produtos, sempre comparados às outras três.
 
 ## Resultado
 
@@ -31,7 +35,15 @@ Quatro arquivos CSV, um por loja, carregados direto do repositório público da 
 
 ## Tecnologias
 
-Python · pandas · Matplotlib · Seaborn · Folium · Google Colab
+Python · pandas · Matplotlib · Seaborn · Folium · Google Colab · painel em HTML, CSS e JavaScript (gráficos em SVG, sem bibliotecas)
+
+## Como o painel é gerado
+
+`scripts/gerar_dados.py` lê os quatro CSVs e grava os totais em `docs/dados.js`. A pasta `docs/` é publicada pelo GitHub Pages.
+
+```bash
+python scripts/gerar_dados.py PASTA_COM_OS_CSVS docs/dados.js
+```
 
 ## Rodar no computador
 

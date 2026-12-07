@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual loja vender? · Painel de vendas de 4 lojas</title>
+<meta name="description" content="Painel interativo: faturamento, avaliação, frete, categorias e estados de 4 lojas, com a recomendação de qual vender.">
+<meta property="og:title" content="Qual loja vender? Painel de vendas de 4 lojas">
+<meta property="og:description" content="9.435 vendas de 2020 a 2023 comparadas em um painel interativo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142b2a'/%3E%3Cpath d='M8 22V14M14 22V9M20 22V17M26 22V12' stroke='%23e9542e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="selo" aria-hidden="true"></span> Relatório de vendas · Alura Store</div>
+  <a class="link-repo" href="https://github.com/thalissakezia/analise-lojas-vendas">Código e notebook ↗</a>
+</header>
+
+<main>
+  <section class="abertura">
+    <p class="sobretitulo">Decisão de negócio · jan/2020 a mar/2023 · 9.435 vendas</p>
+    <h1>Qual das quatro lojas o dono deve vender?</h1>
+    <p class="veredito">Recomendação: <strong>vender a Loja 4</strong>. Ela tem o menor faturamento somado do período, e o frete mais barato não compensa a diferença.</p>
+  </section>
+
+  <nav class="seletor" aria-label="Escolher loja">
+    <span>Ver detalhes da</span>
+    <div class="botoes" role="radiogroup" id="seletor"></div>
+  </nav>
+
+  <section class="kpis" id="kpis" aria-live="polite"></section>
+
+  <section class="grade">
+    <article class="cartao largo">
+      <header><h2>Faturamento por trimestre</h2><p>Em R$ mil. A loja escolhida em destaque; passe o mouse para ver os valores.</p></header>
+      <div class="grafico" id="g-trimestre"></div>
+    </article>
+
+    <article class="cartao">
+      <header><h2>Faturamento total</h2><p>Soma dos preços de venda, R$ milhões</p></header>
+      <div class="grafico" id="g-faturamento"></div>
+    </article>
+
+    <article class="cartao">
+      <header><h2>Placar das quatro lojas</h2><p>1º = melhor em cada critério</p></header>
+      <div id="placar"></div>
+    </article>
+
+    <article class="cartao">
+      <header><h2>Faturamento por categoria</h2><p id="sub-categoria"></p></header>
+      <div class="grafico" id="g-categoria"></div>
+    </article>
+
+    <article class="cartao">
+      <header><h2>Notas dos clientes</h2><p id="sub-notas"></p></header>
+      <div class="grafico" id="g-notas"></div>
+    </article>
+
+    <article class="cartao">
+      <header><h2>Vendas por estado</h2><p id="sub-uf"></p></header>
+      <div class="grafico" id="g-uf"></div>
+    </article>
+
+    <article class="cartao">
+      <header><h2>Produtos</h2><p>Mais e menos vendidos, em unidades</p></header>
+      <div class="produtos" id="produtos"></div>
+    </article>
+  </section>
+
+  <section class="metodo">
+    <h2>Como cheguei à recomendação</h2>
+    <ol>
+      <li><strong>Faturamento pesa mais.</strong> É o que o dono perde ao vender. A Loja 4 é a última, com R$ 1,38 milhão, 9,8% abaixo da Loja 1.</li>
+      <li><strong>Satisfação desempata.</strong> As médias ficam entre 3,98 e 4,05 de 5. A Loja 4 está no meio, sem vantagem que justifique mantê-la.</li>
+      <li><strong>Frete e mix não mudam o quadro.</strong> O frete da Loja 4 é o menor (R$ 31,28), mas a diferença é de poucos reais por venda. Categorias e estados atendidos são parecidos nas quatro.</li>
+    </ol>
+    <p class="nota">Dados: desafio de Data Science da Alura (Oracle Next Education). Valores somam o preço de cada venda, sem frete. Análise completa, com o código em Python, no <a href="https://colab.research.google.com/github/thalissakezia/analise-lojas-vendas/blob/main/AluraStoreBr.ipynb">notebook no Colab</a>.</p>
+  </section>
+</main>
+
+<footer class="rodape">Análise e painel por <a href="https://github.com/thalissakezia">Thalissa Kezia</a></footer>
+
+<div class="dica" id="dica" role="tooltip" hidden></div>
+<script src="dados.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
