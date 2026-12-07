@@ -1,23 +1,12 @@
-# Análise de Lojas - Alura Store
+# Análise de vendas de 4 lojas: qual vender?
 
-Análise de dados de vendas de quatro lojas para ajudar o Senhor João a decidir sobre o futuro do negócio. O projeto foi feito no desafio de Data Science da Alura.
+Comparo faturamento, categorias, avaliação de clientes, frete e geografia de quatro lojas para recomendar ao dono qual delas vender. Desafio de Data Science da Alura (Oracle Next Education).
 
-Abrir no Google Colab: https://colab.research.google.com/github/thalissakezia/analise-lojas-vendas/blob/main/AluraStoreBr.ipynb
+**[Abrir o notebook no Google Colab](https://colab.research.google.com/github/thalissakezia/analise-lojas-vendas/blob/main/AluraStoreBr.ipynb)**: roda no navegador, sem instalar nada.
 
-## O que foi analisado
+## Resultado
 
-- Faturamento total por loja
-- Vendas por categoria
-- Avaliação média dos clientes
-- Produtos mais e menos vendidos
-- Frete médio
-- Distribuição geográfica das vendas (mapa com Folium)
-
-## Dados
-
-Os quatro arquivos CSV (um por loja) são carregados direto do repositório da Alura dentro do notebook, então não é preciso baixar nada. Cada venda tem produto, categoria, preço, frete, data, vendedor, local, avaliação, forma de pagamento, parcelas, latitude e longitude.
-
-## Principais resultados
+**Recomendação: vender a Loja 4.** Ela tem o menor faturamento e avaliação abaixo da média; o frete mais barato não compensa.
 
 | Loja | Faturamento (% do total) | Avaliação média | Frete médio |
 |------|--------------------------|-----------------|-------------|
@@ -26,21 +15,25 @@ Os quatro arquivos CSV (um por loja) são carregados direto do repositório da A
 | Loja 3 | 24,9% | 81,0% | R$ 33,07 |
 | Loja 4 | 23,6% | 79,9% | R$ 31,28 |
 
-## Conclusão
+- A Loja 1 lidera em faturamento; a Loja 3, em satisfação.
+- O mix de categorias e as cidades atendidas são parecidos nas quatro lojas, então não explicam a diferença.
 
-A Loja 4 tem o pior desempenho geral (menor faturamento e avaliação abaixo da média) e é a principal candidata a ser vendida ou repensada. A Loja 1 lidera em faturamento e a Loja 3 tem os clientes mais satisfeitos. O relatório completo está no final do notebook.
+## O que este projeto mostra
+
+- **Indicadores de negócio:** faturamento, participação, ticket de frete e satisfação, lado a lado por unidade.
+- **Preparação dos dados:** quatro bases (uma por loja) carregadas, conferidas e consolidadas com pandas.
+- **Da análise à decisão:** cada seção termina com uma conclusão parcial, e o relatório final traz uma recomendação objetiva.
+- **Visualização:** gráficos com Matplotlib e Seaborn e mapa de vendas com Folium.
+
+## Dados
+
+Quatro arquivos CSV, um por loja, carregados direto do repositório público da Alura dentro do notebook. Cada venda tem produto, categoria, preço, frete, data, vendedor, local, avaliação, forma de pagamento, parcelas, latitude e longitude.
 
 ## Tecnologias
 
-- Python
-- Pandas
-- Matplotlib e Seaborn
-- Folium
-- Google Colab
+Python · pandas · Matplotlib · Seaborn · Folium · Google Colab
 
-## Como executar
-
-Abra o link do Colab acima e rode todas as células. Para rodar localmente:
+## Rodar no computador
 
 ```bash
 git clone https://github.com/thalissakezia/analise-lojas-vendas.git
